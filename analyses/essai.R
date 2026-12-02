@@ -1,5 +1,3 @@
-library(dplyr)
-library(ggplot2)
 
 #c'est un fichier essai pour faire des commit
 
