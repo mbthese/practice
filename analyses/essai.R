@@ -1,3 +1,6 @@
+library(dplyr)
+library(ggplot2)
+
 #c'est un fichier essai pour faire des commit
 
 #call the 3 csv using the function
@@ -15,7 +18,7 @@ ursidae <- ecoregions_mammals %>%
   filter(family == "Ursidae")
 
 #join the tables
-tables_merged <- ursidae %>%
+tables_merged <- ursidae |>
   left_join(ecoregions_species)%>%
   left_join(ecoregions_list)
 
@@ -29,17 +32,22 @@ table(tables_merged$ecoregion_id)
 table(tables_merged$species, tables_merged$ecoregion)
 table(tables_merged$ecoregion, tables_merged$species)
 
-nb <- tables_merged%>%
-  group_by(species)%>%
-  summarise(n= length(ecoregions))%>%
-  rename(nb_ecoregions= n)
+names(tables_merged)
+
+nb2 <- tables_merged%>%
+  group_by(sci_name)%>%
+  summarise(count= n())
 
 #Faire une visualisation graphique 
 #montrant le nombre d’écorégions par espèce
 
-fig_1 <- nb%>%
-  ggplot(aes(x= nb_ecoregions, y= species))+
-  geom_boxplot()+
-  theme_minimal()
+names(nb2)
 
+fig_1 <- nb2%>%
+  ggplot(aes(x= sci_name, y= count))+
+  geom_boxplot()+
+  theme_minimal()+
+  theme(axis.text.x = element_text(angle = 45))
+
+fig_1
 ggsave(filename = "./figures/fig1.png", plot = fig_1)
