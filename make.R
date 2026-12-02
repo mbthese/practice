@@ -7,4 +7,4 @@ pak::local_install_deps() #install from the DESCRIPTION the packages from the de
 devtools::load_all() #load the project here named practice
 
 
-quarto::quarto_render(input = "analyses/quarto_essai.qmd") # pour essayer de render directement
+quarto::quarto_render(input= "analyses/quarto_essai.qmd") # Hello Marion!
