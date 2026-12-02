@@ -34,7 +34,7 @@ penguins |>
   scale_color_manual(
     values = c("darkorange", "yellow", "cyan4")) +
   theme_classic() +
-  theme(axis.title.x = element_text(face = "bold.italic"))
+  #theme(axis.title.x = element_text(face = "bold.italic"))
 ```
 
 See @fig-graph for more details.
