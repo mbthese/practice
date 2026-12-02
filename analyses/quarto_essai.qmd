@@ -11,6 +11,7 @@ execute:
     echo: false #afficher le code ou pas
     eval: true #evaluation du code au moment de la compilation, ex. garder les chunks de code dans un tuto
     warning: false
+embed-resources: true
 ---
 
 ## Margarita
@@ -29,10 +30,11 @@ library(tidyverse, quietly = TRUE)
 library(palmerpenguins)
 penguins |>
   ggplot(aes(x = flipper_length_mm, y = bill_length_mm)) +
-  geom_point(aes(color = species)) +
+  geom_point(aes(color = species, size=4)) +
   scale_color_manual(
-    values = c("darkorange", "purple", "cyan4")) +
-  theme_minimal() 
+    values = c("darkorange", "yellow", "cyan4")) +
+  theme_classic() +
+  theme(axis.title.x = element_text(face = "bold.italic"))
 ```
 
 See @fig-graph for more details.
