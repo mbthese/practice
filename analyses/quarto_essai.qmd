@@ -1,0 +1,47 @@
+---
+title: "Recette pizzas"
+format: 
+    html: 
+        theme: united #police et couleur de ubuntu
+        code-fold: true #code en mode déroule
+        code-summary: "see the code"
+        toc: true #table of content
+
+execute: 
+    echo: false #afficher le code ou pas
+    eval: true #evaluation du code au moment de la compilation, ex. garder les chunks de code dans un tuto
+    warning: false
+---
+
+## Margarita
+
+The **best** pizzas are those that are from *Italy*.
+
+The **best** pizzas are those that are from *italy*.
+
+Here is a new code:
+
+```{r}
+#| label: fig-graph
+#| fig-cap: "Photographie d'une pizza"
+
+library(tidyverse, quietly = TRUE)
+library(palmerpenguins)
+penguins |>
+  ggplot(aes(x = flipper_length_mm, y = bill_length_mm)) +
+  geom_point(aes(color = species)) +
+  scale_color_manual(
+    values = c("darkorange", "purple", "cyan4")) +
+  theme_minimal() 
+```
+
+See @fig-graph for more details.
+
+
+
+```{r}
+#| label: fig-ecoregion
+knitr::include_graphics(here::here("figures/fig1.png"))
+```
+
+See @fig-ecoregion for an illustration
